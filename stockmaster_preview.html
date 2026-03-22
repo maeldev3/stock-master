@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockMaster — App Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #F5F6F8; --card: #FFFFFF; --surface: #EEF0F4;
+  --green: #0D7B5F; --greenlt: #E8F5F1; --accent: #00C896;
+  --orange: #FF6B2B; --orangelt: #FFF0EA;
+  --red: #EF4444; --redlt: #FEE2E2;
+  --blue: #3B82F6; --bluelt: #EFF6FF;
+  --yellow: #EAB308; --yellowlt: #FEF9C3;
+  --ink: #0F1923; --ink2: #4B5563; --ink3: #9CA3AF;
+  --div: #E5E7EB; --dark: #111827;
+}
+body {
+  background: #0C0F14;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 40px 20px 80px;
+  color: #F0F4FF;
+}
+/* ── Hero ─────────────────────────────────────────────────── */
+.hero { text-align: center; margin-bottom: 48px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(13,123,95,0.15); border: 1px solid rgba(13,123,95,0.3); color: var(--accent); font-size: 11px; font-weight: 600; padding: 5px 14px; border-radius: 50px; margin-bottom: 16px; }
+.hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5vw, 60px); font-weight: 800; letter-spacing: -1px; line-height: 1.1; margin-bottom: 10px; }
+.hero h1 span { background: linear-gradient(135deg, #0D7B5F, #00C896); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { color: #8A95B0; font-size: 14px; max-width: 460px; margin: 0 auto; }
+/* ── Grid ─────────────────────────────────────────────────── */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; width: 100%; max-width: 1300px; }
+/* ── Phone frame ──────────────────────────────────────────── */
+.phone { background: var(--card); border-radius: 32px; border: 1px solid var(--div); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.25); transition: transform .3s, box-shadow .3s; position: relative; }
+.phone:hover { transform: translateY(-5px); box-shadow: 0 30px 80px rgba(0,0,0,0.35); }
+.notch { width: 70px; height: 20px; background: var(--card); border-radius: 0 0 12px 12px; margin: 0 auto; position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 10; border: 1px solid var(--div); border-top: none; }
+.sc { padding: 26px 14px 56px; min-height: 520px; background: var(--bg); }
+.sc.dark { background: #0A1628; }
+.label { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); background: var(--dark); color: rgba(255,255,255,0.6); font-size: 10px; font-weight: 600; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+/* ── Common ───────────────────────────────────────────────── */
+.h1 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: -0.4px; margin-bottom: 2px; }
+.sub { font-size: 10px; color: var(--ink3); margin-bottom: 12px; }
+.card { background: var(--card); border-radius: 12px; border: 1px solid var(--div); padding: 12px; margin-bottom: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.card:last-child { margin-bottom: 0; }
+.row { display: flex; align-items: center; gap: 8px; }
+.col { display: flex; flex-direction: column; }
+.spacer { flex: 1; }
+/* ── Stats ────────────────────────────────────────────────── */
+.stats-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.stat { background: var(--card); border: 1px solid var(--div); border-radius: 12px; padding: 12px; }
+.stat-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; margin-bottom: 7px; }
+.stat-val { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; line-height: 1; }
+.stat-lbl { font-size: 9px; color: var(--ink2); margin-top: 2px; }
+.stat-sub { font-size: 8px; color: var(--ink3); }
+/* ── Badge ────────────────────────────────────────────────── */
+.tag { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 8px; font-size: 9px; font-weight: 700; }
+.tag.green  { background: rgba(13,123,95,0.1);  color: var(--green); }
+.tag.orange { background: rgba(255,107,43,0.1); color: var(--orange); }
+.tag.red    { background: rgba(239,68,68,0.1);  color: var(--red); }
+.tag.yellow { background: rgba(234,179,8,0.1);  color: var(--yellow); }
+.tag.blue   { background: rgba(59,130,246,0.1); color: var(--blue); }
+/* ── Product card ─────────────────────────────────────────── */
+.pcard { background: var(--card); border: 1px solid var(--div); border-radius: 12px; padding: 10px 12px; margin-bottom: 7px; display: flex; gap: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+.pcard.alert-red { border-color: rgba(239,68,68,0.3); }
+.pcard.alert-orange { border-color: rgba(255,107,43,0.3); }
+.pcard.alert-yellow { border-color: rgba(234,179,8,0.3); }
+.pav { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.pname { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+.pspec { font-size: 9px; color: var(--ink3); margin: 2px 0 5px; }
+.pmeta { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--ink3); }
+.pprice { font-size: 12px; font-weight: 800; color: var(--green); margin-left: auto; }
+.pstock { font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 6px; }
+.pstock.ok  { background: rgba(13,123,95,0.1);  color: var(--green); }
+.pstock.low { background: rgba(234,179,8,0.1);   color: var(--yellow); }
+.pstock.crit { background: rgba(255,107,43,0.1); color: var(--orange); }
+.pstock.oos  { background: rgba(239,68,68,0.1);  color: var(--red); }
+/* ── Sale row ─────────────────────────────────────────────── */
+.scard { background: var(--card); border: 1px solid var(--div); border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+.sico { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.sname { font-size: 12px; font-weight: 600; color: var(--ink); }
+.stype { font-size: 10px; color: var(--ink3); }
+.stotal { font-size: 12px; font-weight: 800; color: var(--green); }
+.stime  { font-size: 9px; color: var(--ink3); text-align: right; }
+/* ── Nav bar (light phone) ────────────────────────────────── */
+.nav { position: absolute; bottom: 8px; left: 8px; right: 8px; height: 52px; background: var(--dark); border-radius: 18px; display: flex; align-items: center; justify-content: space-around; box-shadow: 0 8px 24px rgba(0,0,0,0.3); z-index: 5; }
+.nitem { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 8px; border-radius: 10px; }
+.nitem.act { background: rgba(0,200,150,0.12); }
+.nitem .ni { font-size: 16px; }
+.nitem .nl { font-size: 8px; color: rgba(255,255,255,0.3); font-weight: 500; }
+.nitem.act .nl { color: var(--accent); font-weight: 700; }
+/* Scanner special */
+.scan-btn { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #0D7B5F, #00C896); display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 4px 12px rgba(13,123,95,0.4); }
+/* ── Chart bars ───────────────────────────────────────────── */
+.chart { display: flex; align-items: flex-end; gap: 4px; height: 80px; margin-bottom: 6px; }
+.bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
+.bar { width: 100%; border-radius: 4px 4px 0 0; }
+.barlbl { font-size: 8px; color: var(--ink3); }
+/* ── Alert card ───────────────────────────────────────────── */
+.acard { border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+.acard.red    { background: rgba(239,68,68,0.05);  border: 1px solid rgba(239,68,68,0.2); }
+.acard.orange { background: rgba(255,107,43,0.05); border: 1px solid rgba(255,107,43,0.2); }
+.acard.yellow { background: rgba(234,179,8,0.05);  border: 1px solid rgba(234,179,8,0.2); }
+/* ── Expiry card ──────────────────────────────────────────── */
+.ecard { border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; background: rgba(255,107,43,0.04); border: 1px solid rgba(255,107,43,0.2); display: flex; align-items: center; gap: 10px; }
+.days-badge { padding: 5px 10px; border-radius: 8px; background: rgba(255,107,43,0.1); text-align: center; }
+.days-num { font-family: 'Syne',sans-serif; font-size: 18px; font-weight: 800; color: var(--orange); }
+.days-lbl { font-size: 8px; color: var(--orange); }
+/* ── Scanner ──────────────────────────────────────────────── */
+.finder { width: 180px; height: 180px; margin: 16px auto; position: relative; border-radius: 12px; background: rgba(0,200,150,0.04); border: 2px solid rgba(0,200,150,0.3); overflow: hidden; }
+.scan-line { position: absolute; left: 10px; right: 10px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); box-shadow: 0 0 8px rgba(0,200,150,0.5); animation: scanline 2s ease-in-out infinite; top: 20px; }
+@keyframes scanline { 0%,100%{top:10%} 50%{top:80%} }
+.corner { position: absolute; width: 20px; height: 20px; }
+.corner.tl { top:0; left:0; border-top:2.5px solid var(--accent); border-left:2.5px solid var(--accent); }
+.corner.tr { top:0; right:0; border-top:2.5px solid var(--accent); border-right:2.5px solid var(--accent); }
+.corner.bl { bottom:0; left:0; border-bottom:2.5px solid var(--accent); border-left:2.5px solid var(--accent); }
+.corner.br { bottom:0; right:0; border-bottom:2.5px solid var(--accent); border-right:2.5px solid var(--accent); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { padding: 4px 8px; border-radius: 8px; font-size: 10px; font-weight: 600; cursor: pointer; border: 1px solid var(--div); background: var(--surface); color: var(--ink2); }
+.chip.sel { background: rgba(13,123,95,0.1); border-color: var(--green); color: var(--green); }
+/* ── Settings ─────────────────────────────────────────────── */
+.store-card { padding: 16px; border-radius: 14px; background: linear-gradient(135deg, #0D7B5F, #00C896); margin-bottom: 14px; }
+.store-stats { display: flex; gap: 6px; margin-top: 12px; }
+.sstat { flex: 1; background: rgba(255,255,255,0.15); border-radius: 8px; padding: 8px 4px; text-align: center; }
+.sstat-v { font-family: 'Syne',sans-serif; font-size: 16px; font-weight: 800; color: white; }
+.sstat-l { font-size: 8px; color: rgba(255,255,255,0.7); }
+.srow { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--div); }
+.srow:last-child { border: none; }
+.sico2 { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+.slbl { font-size: 12px; font-weight: 500; color: var(--ink); flex: 1; }
+.stgl { width: 30px; height: 16px; background: var(--green); border-radius: 8px; position: relative; }
+.stgl::after { content:''; position: absolute; width: 12px; height: 12px; background: white; border-radius: 50%; right: 2px; top: 2px; }
+/* ── Features ─────────────────────────────────────────────── */
+.feats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 36px; max-width: 680px; }
+.feat { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 50px; font-size: 11px; color: #8A95B0; display: flex; align-items: center; gap: 5px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; }
+/* ── Confirm sheet ────────────────────────────────────────── */
+.sheet { background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 8px; border: 1px solid rgba(59,130,246,0.2); }
+.check-big { width: 60px; height: 60px; background: linear-gradient(135deg, #0D7B5F, #00C896); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 12px; box-shadow: 0 8px 20px rgba(13,123,95,0.35); }
+/* ── Analytics line ───────────────────────────────────────── */
+.line-chart { height: 80px; position: relative; margin-bottom: 6px; }
+.line-chart svg { width: 100%; height: 100%; overflow: visible; }
+/* ── Tab bar ──────────────────────────────────────────────── */
+.tabs { display: flex; background: var(--surface); border-radius: 10px; border: 1px solid var(--div); padding: 2px; margin-bottom: 10px; }
+.tab { flex: 1; text-align: center; font-size: 10px; font-weight: 500; padding: 6px; border-radius: 8px; color: var(--ink3); cursor: pointer; }
+.tab.act { background: var(--green); color: white; font-weight: 700; }
+/* ── Search bar ───────────────────────────────────────────── */
+.search { background: var(--card); border: 1px solid var(--div); border-radius: 10px; height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 10px; margin-bottom: 10px; }
+.search span { font-size: 13px; color: var(--ink3); }
+.search .q { font-size: 11px; color: var(--ink3); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge"><div class="dot" style="background:#00C896"></div>Flutter · Provider · fl_chart · mobile_scanner</div>
+  <h1>Stock<span>Master</span></h1>
+  <p>Application Flutter complète de gestion de stock pour boutiques, supermarchés et pharmacies.</p>
+</div>
+
+<div class="feats">
+  <div class="feat"><div class="dot" style="background:#0D7B5F"></div>Dashboard analytique</div>
+  <div class="feat"><div class="dot" style="background:#3B82F6"></div>Scanner code-barres</div>
+  <div class="feat"><div class="dot" style="background:#FF6B2B"></div>Alertes stock temps réel</div>
+  <div class="feat"><div class="dot" style="background:#EAB308"></div>Alertes péremption</div>
+  <div class="feat"><div class="dot" style="background:#00C896"></div>Historique ventes</div>
+  <div class="feat"><div class="dot" style="background:#EF4444"></div>Gestion produits complète</div>
+  <div class="feat"><div class="dot" style="background:#8B5CF6"></div>8 catégories produit</div>
+  <div class="feat"><div class="dot" style="background:#EC4899"></div>Analytique &amp; stats</div>
+</div>
+
+<div class="grid">
+
+<!-- ① DASHBOARD -->
+<div class="phone">
+  <div class="notch"></div>
+  <div class="sc">
+    <div class="h1">Tableau de bord</div>
+    <div class="sub">mardi 10 mars 2026</div>
+
+    <div class="stats-2">
+      <div class="stat">
+        <div class="stat-icon" style="background:rgba(13,123,95,0.1)">📈</div>
+        <div class="stat-val" style="color:var(--green)">247€</div>
+        <div class="stat-lbl">CA aujourd'hui</div>
+        <div class="stat-sub">Semaine: 1 640€</div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon" style="background:rgba(59,130,246,0.1)">📦</div>
+        <div class="stat-val" style="color:var(--blue)">4 820€</div>
+        <div class="stat-lbl">Valeur stock</div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon" style="background:rgba(255,107,43,0.1)">⚠️</div>
+        <div class="stat-val" style="color:var(--orange)">4</div>
+        <div class="stat-lbl">Alertes stock</div>
+        <div class="stat-sub">1 rupture(s)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon" style="background:rgba(59,130,246,0.1)">🗂️</div>
+        <div class="stat-val" style="color:var(--blue)">12</div>
+        <div class="stat-lbl">Produits</div>
+        <div class="stat-sub">8 catégories</div>
+      </div>
+    </div>
+
+    <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:7px">📊 Ventes — 7 derniers jours</div>
+    <div class="card" style="padding:12px 10px 6px">
+      <div class="chart">
+        <div class="bar-wrap"><div class="bar" style="height:35%;background:linear-gradient(#0D7B5F88,#00C89688)"></div><div class="barlbl">L</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:55%;background:linear-gradient(#0D7B5F88,#00C89688)"></div><div class="barlbl">M</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:45%;background:linear-gradient(#0D7B5F88,#00C89688)"></div><div class="barlbl">M</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:70%;background:linear-gradient(#0D7B5F88,#00C89688)"></div><div class="barlbl">J</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:60%;background:linear-gradient(#0D7B5F88,#00C89688)"></div><div class="barlbl">V</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:80%;background:linear-gradient(#0D7B5F88,#00C89688)"></div><div class="barlbl">S</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:100%;background:linear-gradient(#0D7B5F,#00C896)"></div><div class="barlbl">D</div></div>
+      </div>
+    </div>
+
+    <div style="font-size:11px;font-weight:700;color:var(--ink);margin:8px 0 6px">⚠️ Alertes stock</div>
+    <div class="acard red"><span style="font-size:18px">💊</span><div><div style="font-size:11px;font-weight:700;color:var(--ink)">Doliprane 1000mg</div><div style="font-size:9px;color:var(--red)">Stock: 0 boîte — RUPTURE</div></div><div class="tag red" style="margin-left:auto">Rupture</div></div>
+    <div class="acard orange"><span style="font-size:18px">🧴</span><div><div style="font-size:11px;font-weight:700;color:var(--ink)">Gel Hydroalcoolique</div><div style="font-size:9px;color:var(--orange)">Stock: 3 flacons (min:15)</div></div><div class="tag orange" style="margin-left:auto">Critique</div></div>
+  </div>
+  <div class="nav">
+    <div class="nitem act"><div class="ni">🏠</div><div class="nl" style="color:var(--accent)">Board</div></div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">📦</div><div class="nl">Produits</div></div>
+    <div class="scan-btn">📷</div>
+    <div class="nitem" style="position:relative"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">⚠️</div><div class="nl">Alertes</div><div style="position:absolute;top:4px;right:2px;width:14px;height:14px;background:var(--orange);border-radius:50%;font-size:8px;font-weight:800;color:white;display:flex;align-items:center;justify-content:center">4</div></div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">📋</div><div class="nl">Histo.</div></div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">⚙️</div><div class="nl">Config</div></div>
+  </div>
+  <div class="label">① Dashboard</div>
+</div>
+
+<!-- ② PRODUCTS LIST -->
+<div class="phone">
+  <div class="notch"></div>
+  <div class="sc">
+    <div class="h1">Produits</div>
+    <div class="sub">12 produit(s)</div>
+    <div class="search"><span>🔍</span><div class="q">Rechercher produit, code-barres...</div></div>
+    <div class="chip-row" style="margin-bottom:10px">
+      <div class="chip sel">🗂️ Tous</div>
+      <div class="chip">🛒 Alim.</div>
+      <div class="chip">🧴 Hygiène</div>
+      <div class="chip">💊 Pharma</div>
+      <div class="chip">📱 Tech</div>
+    </div>
+
+    <div class="pcard">
+      <div class="pav" style="background:rgba(6,182,212,0.1)">🍶</div>
+      <div class="col" style="flex:1">
+        <div class="row"><div class="pname">Coca-Cola 33cl x24</div><div class="tag green">Boisss.</div></div>
+        <div class="pspec">Coca-Cola France</div>
+        <div class="pmeta"><div class="pstock ok">48 packs</div><div class="pprice">18.90€</div><span style="margin-left:auto;font-size:9px;color:var(--ink3)">Marge 34%</span></div>
+      </div>
+    </div>
+    <div class="pcard alert-yellow">
+      <div class="pav" style="background:rgba(6,182,212,0.1)">🍶</div>
+      <div class="col" style="flex:1">
+        <div class="row"><div class="pname">Eau Evian 1.5L x6</div><div class="tag yellow" style="margin-left:auto">Faible</div></div>
+        <div class="pspec">Danone</div>
+        <div class="pmeta"><div class="pstock low">6 packs</div><div class="pprice">4.50€</div></div>
+      </div>
+    </div>
+    <div class="pcard alert-red">
+      <div class="pav" style="background:rgba(239,68,68,0.1)">💊</div>
+      <div class="col" style="flex:1">
+        <div class="row"><div class="pname">Doliprane 1000mg x8</div><div class="tag red" style="margin-left:auto">Rupture</div></div>
+        <div class="pspec">Sanofi</div>
+        <div class="pmeta"><div class="pstock oos">0 boîte</div><div class="pprice">3.30€</div></div>
+      </div>
+    </div>
+    <div class="pcard alert-orange">
+      <div class="pav" style="background:rgba(59,130,246,0.1)">🧴</div>
+      <div class="col" style="flex:1">
+        <div class="row"><div class="pname">Gel Hydroalcoolique</div><div class="tag orange" style="margin-left:auto">Critique</div></div>
+        <div class="pspec">Henkel</div>
+        <div class="pmeta"><div class="pstock crit">3 flacons</div><div class="pprice">3.50€</div></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pav" style="background:rgba(13,123,95,0.1)">🛒</div>
+      <div class="col" style="flex:1">
+        <div class="row"><div class="pname">Café Senseo x36</div></div>
+        <div class="pspec">Douwe Egberts</div>
+        <div class="pmeta"><div class="pstock ok">144 boîtes</div><div class="pprice">6.90€</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">🏠</div><div class="nl">Board</div></div>
+    <div class="nitem act"><div class="ni">📦</div><div class="nl" style="color:var(--accent)">Produits</div></div>
+    <div class="scan-btn">📷</div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">⚠️</div><div class="nl">Alertes</div></div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">📋</div><div class="nl">Histo.</div></div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">⚙️</div><div class="nl">Config</div></div>
+  </div>
+  <div class="label">② Liste produits</div>
+</div>
+
+<!-- ③ PRODUCT DETAIL -->
+<div class="phone">
+  <div class="notch"></div>
+  <div class="sc">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+      <div style="width:30px;height:30px;background:var(--surface);border-radius:8px;border:1px solid var(--div);display:flex;align-items:center;justify-content:center;font-size:12px">‹</div>
+      <div style="font-size:13px;font-weight:700;color:var(--ink);flex:1;text-align:center">Détail produit</div>
+      <div style="width:30px;height:30px;background:var(--greenlt);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px">✏️</div>
+      <div style="width:30px;height:30px;background:var(--redlt);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px">🗑️</div>
+    </div>
+
+    <div style="background:var(--card);border-radius:14px;border:1px solid var(--div);padding:14px;margin-bottom:10px">
+      <div class="row" style="margin-bottom:12px">
+        <div style="width:56px;height:56px;background:rgba(13,123,95,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid rgba(13,123,95,0.2)">🛒</div>
+        <div class="col" style="flex:1">
+          <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--ink)">Café Senseo x36</div>
+          <div style="font-size:10px;color:var(--ink3)">Douwe Egberts</div>
+          <div class="row" style="gap:5px;margin-top:4px"><div class="tag green">Alimentation</div><div class="tag green">OK</div></div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:6px">
+        <span style="font-size:12px">📷</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink2);letter-spacing:1px">8711000361580</span>
+      </div>
+    </div>
+
+    <!-- Stock bar -->
+    <div style="font-size:10px;font-weight:700;color:var(--ink2);margin-bottom:5px">Niveau de stock</div>
+    <div class="card">
+      <div class="row" style="margin-bottom:5px">
+        <span style="font-size:11px;color:var(--ink2)">144 / 500 boîtes</span>
+        <div class="spacer"></div>
+        <span style="font-size:11px;font-weight:700;color:var(--green)">29%</span>
+      </div>
+      <div style="background:var(--surface);border-radius:4px;height:8px;overflow:hidden">
+        <div style="width:29%;height:100%;background:linear-gradient(90deg,#0D7B5F,#00C896);border-radius:4px"></div>
+      </div>
+    </div>
+
+    <!-- Price tiles -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:8px">
+      <div style="background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:9px">
+        <div style="font-size:11px;color:var(--blue);margin-bottom:3px">↓</div>
+        <div style="font-size:14px;font-weight:800;color:var(--blue)">4.50€</div>
+        <div style="font-size:9px;color:var(--ink3)">Achat</div>
+      </div>
+      <div style="background:rgba(13,123,95,0.06);border:1px solid rgba(13,123,95,0.15);border-radius:10px;padding:9px">
+        <div style="font-size:11px;color:var(--green);margin-bottom:3px">↑</div>
+        <div style="font-size:14px;font-weight:800;color:var(--green)">6.90€</div>
+        <div style="font-size:9px;color:var(--ink3)">Vente</div>
+      </div>
+      <div style="background:rgba(255,107,43,0.06);border:1px solid rgba(255,107,43,0.15);border-radius:10px;padding:9px">
+        <div style="font-size:11px;color:var(--orange);margin-bottom:3px">%</div>
+        <div style="font-size:14px;font-weight:800;color:var(--orange)">34.8%</div>
+        <div style="font-size:9px;color:var(--ink3)">Marge</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:7px">
+      <div style="flex:1;background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:9px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:700;color:var(--blue)">📥 Réapprovisionner</div>
+      <div style="flex:1;background:rgba(13,123,95,0.06);border:1px solid rgba(13,123,95,0.15);border-radius:10px;padding:9px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:700;color:var(--green)">🛒 Vendre</div>
+    </div>
+  </div>
+  <div class="label">③ Détail produit</div>
+</div>
+
+<!-- ④ SCANNER -->
+<div class="phone">
+  <div class="notch" style="background:#0A1628;border-color:rgba(255,255,255,0.1)"></div>
+  <div class="sc dark">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div style="width:32px;height:32px;background:rgba(255,255,255,0.08);border-radius:10px;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:12px;color:white">‹</div>
+      <div style="font-size:14px;font-weight:700;color:white">Scanner</div>
+      <div style="width:32px"></div>
+    </div>
+
+    <div class="finder">
+      <div class="scan-line"></div>
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:40px;opacity:0.15">📷</div>
+    </div>
+
+    <div style="text-align:center;font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:20px">
+      Placez le code-barres dans le cadre
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+      <div style="flex:1;height:1px;background:rgba(255,255,255,0.08)"></div>
+      <span style="font-size:10px;color:rgba(255,255,255,0.3)">ou saisie manuelle</span>
+      <div style="flex:1;height:1px;background:rgba(255,255,255,0.08)"></div>
+    </div>
+
+    <div class="row" style="gap:8px;margin-bottom:16px">
+      <div style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;height:40px;display:flex;align-items:center;padding:0 12px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:1px">Code-barres...</span>
+      </div>
+      <div style="width:40px;height:40px;background:linear-gradient(135deg,#0D7B5F,#00C896);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px">🔍</div>
+    </div>
+
+    <div style="font-size:9px;color:rgba(255,255,255,0.3);text-align:center;margin-bottom:8px">Tester avec des codes exemples :</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">
+      <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:7px;padding:5px 9px;font-size:10px;color:rgba(255,255,255,0.6)">🥤 Coca-Cola</div>
+      <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:7px;padding:5px 9px;font-size:10px;color:rgba(255,255,255,0.6)">💊 Doliprane</div>
+      <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:7px;padding:5px 9px;font-size:10px;color:rgba(255,255,255,0.6)">🥛 Beurre</div>
+      <div style="background:rgba(255,107,43,0.1);border:1px solid rgba(255,107,43,0.3);border-radius:7px;padding:5px 9px;font-size:10px;color:var(--orange)">❓ Inconnu</div>
+    </div>
+  </div>
+  <div class="label" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5)">④ Scanner CB</div>
+</div>
+
+<!-- ⑤ SCAN RESULT FOUND -->
+<div class="phone">
+  <div class="notch" style="background:#0A1628;border-color:rgba(255,255,255,0.1)"></div>
+  <div class="sc dark">
+    <div class="finder" style="opacity:0.3">
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
+    </div>
+    <div style="text-align:center;font-size:11px;color:var(--accent);margin-bottom:4px">✓ Code: 5449000000996</div>
+    <div style="text-align:center;font-size:9px;color:rgba(255,255,255,0.3);margin-bottom:0px">Produit trouvé !</div>
+
+    <!-- Bottom sheet -->
+    <div style="background:var(--card);border-radius:18px 18px 0 0;position:absolute;bottom:52px;left:0;right:0;padding:16px 14px;">
+      <div style="width:32px;height:3px;background:var(--div);border-radius:2px;margin:0 auto 14px"></div>
+      <div class="row" style="margin-bottom:14px">
+        <div style="width:46px;height:46px;background:rgba(6,182,212,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px">🍶</div>
+        <div class="col" style="flex:1">
+          <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--ink)">Coca-Cola 33cl x24</div>
+          <div style="font-size:10px;color:var(--ink3)">Coca-Cola France</div>
+        </div>
+        <div class="tag green">OK</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px">
+        <div style="background:rgba(13,123,95,0.06);border:1px solid rgba(13,123,95,0.15);border-radius:9px;padding:8px;text-align:center">
+          <div style="font-size:14px;font-weight:800;color:var(--green)">48</div>
+          <div style="font-size:9px;color:var(--ink3)">Stock</div>
+        </div>
+        <div style="background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.15);border-radius:9px;padding:8px;text-align:center">
+          <div style="font-size:14px;font-weight:800;color:var(--blue)">18.90€</div>
+          <div style="font-size:9px;color:var(--ink3)">Prix vente</div>
+        </div>
+        <div style="background:rgba(255,107,43,0.06);border:1px solid rgba(255,107,43,0.15);border-radius:9px;padding:8px;text-align:center">
+          <div style="font-size:14px;font-weight:800;color:var(--orange)">34%</div>
+          <div style="font-size:9px;color:var(--ink3)">Marge</div>
+        </div>
+      </div>
+      <div style="height:40px;background:linear-gradient(135deg,#0D7B5F,#00C896);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:white">Voir le produit →</div>
+    </div>
+  </div>
+  <div class="label" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.5)">⑤ Résultat scan</div>
+</div>
+
+<!-- ⑥ ALERTS -->
+<div class="phone">
+  <div class="notch"></div>
+  <div class="sc">
+    <div class="h1">Alertes</div>
+    <div class="sub">4 produit(s) en alerte</div>
+    <div class="row" style="gap:7px;margin-bottom:10px">
+      <div style="flex:1;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:6px;text-align:center"><div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--red)">1</div><div style="font-size:8px;color:var(--red)">Rupture</div></div>
+      <div style="flex:1;background:rgba(255,107,43,0.08);border:1px solid rgba(255,107,43,0.2);border-radius:8px;padding:6px;text-align:center"><div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--orange)">1</div><div style="font-size:8px;color:var(--orange)">Critique</div></div>
+      <div style="flex:1;background:rgba(234,179,8,0.08);border:1px solid rgba(234,179,8,0.2);border-radius:8px;padding:6px;text-align:center"><div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--yellow)">2</div><div style="font-size:8px;color:var(--yellow)">Faible</div></div>
+      <div style="flex:1;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:8px;padding:6px;text-align:center"><div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--blue)">2</div><div style="font-size:8px;color:var(--blue)">Péremption</div></div>
+    </div>
+    <div class="tabs">
+      <div class="tab act">Stock (4)</div>
+      <div class="tab">Péremption (2)</div>
+      <div class="tab">Rupture (1)</div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><div style="width:3px;height:13px;background:var(--red);border-radius:2px"></div><div style="font-size:11px;font-weight:700;color:var(--red)">🔴 Rupture de stock</div></div>
+    <div class="pcard alert-red" style="margin-bottom:8px">
+      <div class="pav" style="background:rgba(239,68,68,0.1)">💊</div>
+      <div class="col" style="flex:1"><div class="pname">Doliprane 1000mg x8</div><div class="pspec">Sanofi</div><div class="pmeta"><div class="pstock oos">0 boîte</div><div class="pprice">3.30€</div></div></div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><div style="width:3px;height:13px;background:var(--orange);border-radius:2px"></div><div style="font-size:11px;font-weight:700;color:var(--orange)">🟠 Stock critique</div></div>
+    <div class="pcard alert-orange">
+      <div class="pav" style="background:rgba(59,130,246,0.1)">🧴</div>
+      <div class="col" style="flex:1"><div class="pname">Gel Hydroalcoolique</div><div class="pspec">Henkel</div><div class="pmeta"><div class="pstock crit">3 flacons</div><div class="pprice">3.50€</div></div></div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:6px;margin:6px 0"><div style="width:3px;height:13px;background:var(--yellow);border-radius:2px"></div><div style="font-size:11px;font-weight:700;color:var(--yellow)">🟡 Stock faible</div></div>
+    <div class="pcard alert-yellow">
+      <div class="pav" style="background:rgba(6,182,212,0.1)">🍶</div>
+      <div class="col" style="flex:1"><div class="pname">Eau Evian 1.5L x6</div><div class="pspec">Danone</div><div class="pmeta"><div class="pstock low">6 packs</div><div class="pprice">4.50€</div></div></div>
+    </div>
+  </div>
+  <div class="nav">
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">🏠</div><div class="nl">Board</div></div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">📦</div><div class="nl">Produits</div></div>
+    <div class="scan-btn">📷</div>
+    <div class="nitem act"><div class="ni">⚠️</div><div class="nl" style="color:var(--accent)">Alertes</div></div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">📋</div><div class="nl">Histo.</div></div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">⚙️</div><div class="nl">Config</div></div>
+  </div>
+  <div class="label">⑥ Alertes stock</div>
+</div>
+
+<!-- ⑦ EXPIRY -->
+<div class="phone">
+  <div class="notch"></div>
+  <div class="sc">
+    <div class="h1">Alertes</div>
+    <div class="sub">4 produit(s) en alerte</div>
+    <div class="row" style="gap:7px;margin-bottom:10px">
+      <div style="flex:1;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:6px;text-align:center"><div style="font-size:14px;font-weight:800;color:var(--red)">1</div><div style="font-size:8px;color:var(--red)">Rupture</div></div>
+      <div style="flex:1;background:rgba(255,107,43,0.06);border:1px solid rgba(255,107,43,0.2);border-radius:8px;padding:6px;text-align:center"><div style="font-size:14px;font-weight:800;color:var(--orange)">1</div><div style="font-size:8px;color:var(--orange)">Critique</div></div>
+      <div style="flex:1;background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.2);border-radius:8px;padding:6px;text-align:center"><div style="font-size:14px;font-weight:800;color:var(--yellow)">2</div><div style="font-size:8px;color:var(--yellow)">Faible</div></div>
+      <div style="flex:1;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.4);border-radius:8px;padding:6px;text-align:center"><div style="font-size:14px;font-weight:800;color:var(--blue)">2</div><div style="font-size:8px;color:var(--blue)">Péremption</div></div>
+    </div>
+    <div class="tabs">
+      <div class="tab">Stock (4)</div>
+      <div class="tab act">Péremption (2)</div>
+      <div class="tab">Rupture (1)</div>
+    </div>
+
+    <div class="ecard">
+      <div style="width:40px;height:40px;background:rgba(239,68,68,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px">🛒</div>
+      <div class="col" style="flex:1">
+        <div style="font-size:12px;font-weight:700;color:var(--ink)">Jambon Serrano 100g</div>
+        <div style="font-size:9px;color:var(--orange);font-weight:500">Expire le 13/03/2026</div>
+      </div>
+      <div class="days-badge"><div class="days-num">3</div><div class="days-lbl">jours</div></div>
+    </div>
+    <div class="ecard" style="margin-bottom:0">
+      <div style="width:40px;height:40px;background:rgba(255,107,43,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px">🛒</div>
+      <div class="col" style="flex:1">
+        <div style="font-size:12px;font-weight:700;color:var(--ink)">Beurre Président 250g</div>
+        <div style="font-size:9px;color:var(--orange);font-weight:500">Expire le 18/03/2026</div>
+      </div>
+      <div class="days-badge"><div class="days-num">8</div><div class="days-lbl">jours</div></div>
+    </div>
+
+    <div style="margin-top:14px;background:rgba(255,107,43,0.06);border:1px solid rgba(255,107,43,0.2);border-radius:12px;padding:12px">
+      <div style="font-size:11px;font-weight:700;color:var(--orange);margin-bottom:4px">⚠️ Conseil</div>
+      <div style="font-size:10px;color:var(--ink2);line-height:1.5">Appliquez des promotions sur ces produits proches de la date de péremption pour éviter les pertes.</div>
+    </div>
+  </div>
+  <div class="label">⑦ Alertes péremption</div>
+</div>
+
+<!-- ⑧ SALES HISTORY -->
+<div class="phone">
+  <div class="notch"></div>
+  <div class="sc">
+    <div class="h1">Historique</div>
+    <div class="sub">14 opération(s) enregistrée(s)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px">
+      <div style="background:rgba(13,123,95,0.06);border:1px solid rgba(13,123,95,0.15);border-radius:10px;padding:10px">
+        <div style="font-size:14px;font-weight:800;color:var(--green)">247.40€</div>
+        <div style="font-size:9px;color:var(--ink3)">CA aujourd'hui</div>
+      </div>
+      <div style="background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:10px">
+        <div style="font-size:14px;font-weight:800;color:var(--blue)">1 640€</div>
+        <div style="font-size:9px;color:var(--ink3)">7 derniers jours</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="tab act">Opérations</div>
+      <div class="tab">Analytique</div>
+    </div>
+    <div class="chip-row" style="margin-bottom:10px">
+      <div class="chip sel">Tous</div>
+      <div class="chip">Ventes</div>
+      <div class="chip">Réappro.</div>
+      <div class="chip">Retours</div>
+    </div>
+
+    <div style="font-size:11px;font-weight:700;color:var(--ink2);margin-bottom:6px;display:flex;align-items:center;gap:8px">Aujourd'hui <span style="font-size:10px;font-weight:600;color:var(--green)">91.20€</span></div>
+    <div class="scard"><div class="sico" style="background:rgba(13,123,95,0.1)">🛒</div><div class="col" style="flex:1"><div class="sname">Coca-Cola 33cl x24</div><div class="stype">Vente · 3 unité(s)</div></div><div class="col" style="text-align:right"><div class="stotal">+56.70€</div><div class="stime">09:15</div></div></div>
+    <div class="scard"><div class="sico" style="background:rgba(13,123,95,0.1)">🛒</div><div class="col" style="flex:1"><div class="sname">Café Senseo x36</div><div class="stype">Vente · 5 unité(s)</div></div><div class="col" style="text-align:right"><div class="stotal">+34.50€</div><div class="stime">08:30</div></div></div>
+    <div class="scard"><div class="sico" style="background:rgba(59,130,246,0.1)">📥</div><div class="col" style="flex:1"><div class="sname">Doliprane 1000mg x8</div><div class="stype">Réappro. · 10 unité(s)</div></div><div class="col" style="text-align:right"><div style="font-size:12px;color:var(--blue);font-weight:700">Réappro.</div><div class="stime">07:45</div></div></div>
+
+    <div style="font-size:11px;font-weight:700;color:var(--ink2);margin:8px 0 6px">Hier</div>
+    <div class="scard"><div class="sico" style="background:rgba(13,123,95,0.1)">🛒</div><div class="col" style="flex:1"><div class="sname">Lessive Ariel 3kg</div><div class="stype">Vente · 2 unité(s)</div></div><div class="col" style="text-align:right"><div class="stotal">+27.00€</div><div class="stime">16:20</div></div></div>
+    <div class="scard"><div class="sico" style="background:rgba(255,107,43,0.1)">↩️</div><div class="col" style="flex:1"><div class="sname">T-Shirt Homme M</div><div class="stype">Retour · 1 unité(s)</div></div><div class="col" style="text-align:right"><div style="font-size:12px;color:var(--orange);font-weight:700">Retour</div><div class="stime">14:10</div></div></div>
+  </div>
+  <div class="nav">
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">🏠</div><div class="nl">Board</div></div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">📦</div><div class="nl">Produits</div></div>
+    <div class="scan-btn">📷</div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">⚠️</div><div class="nl">Alertes</div></div>
+    <div class="nitem act"><div class="ni">📋</div><div class="nl" style="color:var(--accent)">Histo.</div></div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">⚙️</div><div class="nl">Config</div></div>
+  </div>
+  <div class="label">⑧ Historique ventes</div>
+</div>
+
+<!-- ⑨ ANALYTICS -->
+<div class="phone">
+  <div class="notch"></div>
+  <div class="sc">
+    <div class="h1">Historique</div>
+    <div class="sub">Analytique</div>
+    <div class="tabs" style="margin-bottom:10px">
+      <div class="tab">Opérations</div>
+      <div class="tab act">Analytique</div>
+    </div>
+
+    <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:7px">📈 Ventes par jour</div>
+    <div class="card" style="padding:12px 10px 8px">
+      <div style="height:70px;position:relative">
+        <svg viewBox="0 0 220 70" style="width:100%;height:100%">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0D7B5F" stop-opacity="0.25"/><stop offset="100%" stop-color="#0D7B5F" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0,55 L31,42 L62,48 L93,25 L124,32 L155,15 L186,5" fill="none" stroke="#0D7B5F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M0,55 L31,42 L62,48 L93,25 L124,32 L155,15 L186,5 L186,70 L0,70Z" fill="url(#lg)"/>
+          <circle cx="186" cy="5" r="4" fill="#0D7B5F" stroke="white" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:5px">
+        <span style="font-size:9px;color:var(--ink3)">L</span><span style="font-size:9px;color:var(--ink3)">M</span><span style="font-size:9px;color:var(--ink3)">M</span><span style="font-size:9px;color:var(--ink3)">J</span><span style="font-size:9px;color:var(--ink3)">V</span><span style="font-size:9px;color:var(--ink3)">S</span><span style="font-size:9px;color:var(--accent);font-weight:700">D</span>
+      </div>
+    </div>
+
+    <div style="font-size:11px;font-weight:700;color:var(--ink);margin:10px 0 7px">📊 Répartition par type</div>
+    <div class="card">
+      <div class="srow"><div class="sico2" style="background:rgba(13,123,95,0.1)">🛒</div><div class="col" style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--ink)">Ventes</div><div style="font-size:9px;color:var(--ink3)">11 opération(s)</div></div><div style="font-size:13px;font-weight:800;color:var(--green)">421.20€</div></div>
+      <div class="srow"><div class="sico2" style="background:rgba(59,130,246,0.1)">📥</div><div class="col" style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--ink)">Réappros</div><div style="font-size:9px;color:var(--ink3)">2 opération(s)</div></div><div style="font-size:13px;font-weight:800;color:var(--blue)">—</div></div>
+      <div class="srow"><div class="sico2" style="background:rgba(255,107,43,0.1)">↩️</div><div class="col" style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--ink)">Retours</div><div style="font-size:9px;color:var(--ink3)">1 opération(s)</div></div><div style="font-size:13px;font-weight:800;color:var(--orange)">14.90€</div></div>
+    </div>
+
+    <div style="font-size:11px;font-weight:700;color:var(--ink);margin:10px 0 7px">🏆 Top produits</div>
+    <div class="card" style="padding:10px 12px">
+      <div class="srow"><div style="font-size:16px;font-weight:800;color:var(--ink3);width:20px">1</div><div class="col" style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--ink)">Coca-Cola 33cl x24</div><div style="font-size:9px;color:var(--ink3)">5 unités vendues</div></div><div style="font-size:13px;font-weight:800;color:var(--green)">94.50€</div></div>
+      <div class="srow"><div style="font-size:16px;font-weight:800;color:var(--ink3);width:20px">2</div><div class="col" style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--ink)">Jambon Serrano</div><div style="font-size:9px;color:var(--ink3)">20 unités vendues</div></div><div style="font-size:13px;font-weight:800;color:var(--green)">64.00€</div></div>
+      <div class="srow" style="border:none"><div style="font-size:16px;font-weight:800;color:var(--ink3);width:20px">3</div><div class="col" style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--ink)">Café Senseo x36</div><div style="font-size:9px;color:var(--ink3)">5 unités vendues</div></div><div style="font-size:13px;font-weight:800;color:var(--green)">34.50€</div></div>
+    </div>
+  </div>
+  <div class="label">⑨ Analytique ventes</div>
+</div>
+
+<!-- ⑩ SETTINGS -->
+<div class="phone">
+  <div class="notch"></div>
+  <div class="sc">
+    <div class="h1">Paramètres</div>
+    <div class="sub">Configuration du magasin</div>
+
+    <div class="store-card">
+      <div class="row">
+        <div style="font-size:28px">🛍️</div>
+        <div class="col" style="flex:1;gap:1px">
+          <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:white">Mon Magasin</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.7)">Boutique</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.2);border-radius:12px;padding:4px 8px;font-size:9px;font-weight:700;color:white">● Actif</div>
+      </div>
+      <div class="store-stats">
+        <div class="sstat"><div class="sstat-v">12</div><div class="sstat-l">Produits</div></div>
+        <div class="sstat"><div class="sstat-v">4</div><div class="sstat-l">Alertes</div></div>
+        <div class="sstat"><div class="sstat-v">14</div><div class="sstat-l">Ops.</div></div>
+      </div>
+    </div>
+
+    <div style="font-size:9px;font-weight:700;color:var(--ink3);letter-spacing:0.8px;margin-bottom:6px">TYPE DE MAGASIN</div>
+    <div class="card" style="padding:8px 12px;margin-bottom:10px">
+      <div class="srow" style="background:rgba(13,123,95,0.06);border-radius:9px;padding:8px 10px;border:1.5px solid var(--green);margin-bottom:0"><div style="font-size:18px">🛍️</div><div style="font-size:12px;font-weight:700;color:var(--green);flex:1">Boutique</div><div style="font-size:14px">✅</div></div>
+      <div class="srow"><div style="font-size:18px">🛒</div><div style="font-size:12px;color:var(--ink);flex:1">Supermarché</div><div style="color:var(--ink3)">›</div></div>
+      <div class="srow" style="border:none"><div style="font-size:18px">💊</div><div style="font-size:12px;color:var(--ink);flex:1">Pharmacie</div><div style="color:var(--ink3)">›</div></div>
+    </div>
+
+    <div style="font-size:9px;font-weight:700;color:var(--ink3);letter-spacing:0.8px;margin-bottom:6px">NOTIFICATIONS</div>
+    <div class="card" style="margin-bottom:10px">
+      <div class="srow"><div class="sico2" style="background:rgba(255,107,43,0.1)">⚠️</div><div class="slbl">Alerte stock bas</div><div class="stgl"></div></div>
+      <div class="srow"><div class="sico2" style="background:rgba(59,130,246,0.1)">📅</div><div class="slbl">Alerte péremption</div><div class="stgl"></div></div>
+      <div class="srow" style="border:none"><div class="sico2" style="background:rgba(13,123,95,0.1)">📊</div><div class="slbl">Résumé ventes</div><div style="width:30px;height:16px;background:var(--surface);border-radius:8px;border:1px solid var(--div);position:relative"><div style="position:absolute;width:12px;height:12px;background:var(--ink3);border-radius:50%;left:2px;top:2px"></div></div></div>
+    </div>
+
+    <div style="font-size:9px;font-weight:700;color:var(--ink3);letter-spacing:0.8px;margin-bottom:6px">DONNÉES</div>
+    <div class="card">
+      <div class="srow"><div class="sico2" style="background:rgba(13,123,95,0.1)">⬇️</div><div class="slbl">Exporter le stock (CSV)</div><div style="color:var(--ink3);font-size:11px">›</div></div>
+      <div class="srow"><div class="sico2" style="background:rgba(59,130,246,0.1)">💾</div><div class="slbl">Sauvegarder</div><div style="color:var(--ink3);font-size:11px">›</div></div>
+      <div class="srow" style="border:none"><div class="sico2" style="background:rgba(239,68,68,0.1)">🔄</div><div class="slbl" style="color:var(--red)">Réinitialiser</div><div style="color:var(--ink3);font-size:11px">›</div></div>
+    </div>
+  </div>
+  <div class="nav">
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">🏠</div><div class="nl">Board</div></div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">📦</div><div class="nl">Produits</div></div>
+    <div class="scan-btn">📷</div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">⚠️</div><div class="nl">Alertes</div></div>
+    <div class="nitem"><div class="ni" style="font-size:14px;color:rgba(255,255,255,0.3)">📋</div><div class="nl">Histo.</div></div>
+    <div class="nitem act"><div class="ni">⚙️</div><div class="nl" style="color:var(--accent)">Config</div></div>
+  </div>
+  <div class="label">⑩ Paramètres</div>
+</div>
+
+</div><!-- /grid -->
+</body>
+</html>
